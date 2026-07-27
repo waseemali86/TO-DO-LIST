@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Flow — Task Manager</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="app">
+
+  <div class="app-header">
+    <div class="header-top">
+      <div>
+        <p class="eyebrow">Today</p>
+        <h1>My Tasks</h1>
+      </div>
+      <div class="progress-ring-wrap">
+        <svg class="progress-ring" width="56" height="56" viewBox="0 0 56 56">
+          <circle class="ring-bg" cx="28" cy="28" r="24"></circle>
+          <circle class="ring-fg" id="ringFg" cx="28" cy="28" r="24"></circle>
+        </svg>
+        <span class="ring-label" id="ringLabel">0%</span>
+      </div>
+    </div>
+
+    <div class="stat-pills">
+      <div class="pill">
+        <span class="pill-num" id="countActive">0</span>
+        <span class="pill-label">Pending</span>
+      </div>
+      <div class="pill pill-accent">
+        <span class="pill-num" id="countDone">0</span>
+        <span class="pill-label">Completed</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="card">
+
+    <div class="add-bar">
+      <input type="text" id="newTask" placeholder="Add a new task..." maxlength="140">
+      <button class="add-btn" id="addBtn" aria-label="Add task">
+        <svg width="20" height="20" viewBox="0 0 20 20" fill="none"><path d="M10 4V16M4 10H16" stroke="white" stroke-width="2.2" stroke-linecap="round"/></svg>
+      </button>
+    </div>
+
+    <div class="tabs">
+      <button class="tab active" data-filter="all">All</button>
+      <button class="tab" data-filter="active">Active</button>
+      <button class="tab" data-filter="done">Completed</button>
+    </div>
+
+    <ul id="list"></ul>
+
+    <div class="card-footer">
+      <span class="footer-note">Synced to this device</span>
+      <button id="clearDone">Clear completed</button>
+    </div>
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+</body>
+</html>
